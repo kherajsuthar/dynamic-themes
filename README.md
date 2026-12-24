@@ -2,6 +2,8 @@
 
 Reusable, runtime-customizable theme, full color scale (`50`–`950`), menu/background/scrollbar tokens, and light/dark mode package for **React.js**, **Next.js**, and **Electron.js**.
 
+![@kherajsuthar/dynamic-theme Preview](./assets/preview.jpg)
+
 ## Installation
 
 ```bash
