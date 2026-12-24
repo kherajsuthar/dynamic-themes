@@ -1,6 +1,8 @@
 {
   "name": "@kherajsuthar/dynamic-theme",
   "version": "0.1.0",
+  "license": "MIT",
+  "author": "Kheraj Suthar",
   "description": "Reusable runtime-customizable dynamic theme, full color scale, menu/scrollbar/surface tokens, and light/dark mode system for React and Next.js",
   "type": "module",
   "main": "./dist/index.js",
@@ -25,7 +27,8 @@
     "dist",
     "src/styles.css",
     "src/tailwind.css",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "react",
