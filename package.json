@@ -1,0 +1,51 @@
+{
+  "name": "dynamic-themes",
+  "version": "0.1.0",
+  "description": "Reusable runtime-customizable dynamic theme, full color scale, menu/scrollbar/surface tokens, and light/dark mode system for React and Next.js",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "style": "./src/styles.css",
+      "default": "./src/styles.css"
+    },
+    "./tailwind.css": {
+      "style": "./src/tailwind.css",
+      "default": "./src/tailwind.css"
+    }
+  },
+  "files": [
+    "dist",
+    "src/styles.css",
+    "src/tailwind.css",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "nextjs",
+    "theme",
+    "dynamic-themes",
+    "dark-mode",
+    "tailwind",
+    "css-variables"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.0.0"
+  }
+}

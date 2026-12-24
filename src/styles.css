@@ -1,0 +1,118 @@
+:root {
+  --zc-primary-50: #f4f3fe;
+  --zc-primary-100: #e6e5fb;
+  --zc-primary-200: #d1cef8;
+  --zc-primary-300: #b2aef3;
+  --zc-primary-400: #847eed;
+  --zc-primary-500: #645ce8;
+  --zc-primary-600: #4f46e5;
+  --zc-primary-700: #4139bc;
+  --zc-primary-800: #332d92;
+  --zc-primary-900: #231e64;
+  --zc-primary-950: #14123b;
+
+  --zc-bg: #f3f1eb;
+  --zc-shell: #fbfaf7;
+  --zc-surface: #fbfaf7;
+  --zc-surface-muted: #ebe8e0;
+  --zc-backdrop: rgba(15, 23, 42, 0.45);
+
+  --zc-fg: #18181b;
+  --zc-fg-muted: #52525b;
+  --zc-fg-subtle: #71717a;
+  --zc-border: #cdc8cb;
+  --zc-border-subtle: #dddad4;
+
+  --zc-primary: #4f46e5;
+  --zc-primary-hover: #4139bc;
+  --zc-primary-fg: #ffffff;
+  --zc-primary-soft: #e6e5fb;
+  --zc-primary-soft-fg: #332d92;
+  --zc-primary-ring: #b2aef3;
+
+  --zc-menu-bg: #fbfaf7;
+  --zc-menu-hover-bg: #f4f3fe;
+  --zc-menu-hover-fg: #231e64;
+  --zc-menu-active-bg: #e6e5fb;
+  --zc-menu-active-fg: #332d92;
+  --zc-menu-section-fg: #5c6a8d;
+
+  --zc-scrollbar-track: #f4f3fe;
+  --zc-scrollbar-thumb: #b2aef3;
+  --zc-scrollbar-thumb-hover: #645ce8;
+
+  --zc-success: #10b981;
+  --zc-success-soft: #ecfdf5;
+  --zc-warning: #f59e0b;
+  --zc-warning-soft: #fffbeb;
+  --zc-danger: #ef4444;
+  --zc-danger-soft: #fef2f2;
+  --zc-info: #0ea5e9;
+  --zc-info-soft: #f0f9ff;
+}
+
+.dark {
+  --zc-bg: #12141a;
+  --zc-shell: #0d0f14;
+  --zc-surface: #0d0f14;
+  --zc-surface-muted: #1a1d26;
+  --zc-backdrop: rgba(2, 6, 23, 0.65);
+
+  --zc-fg: #f4f4f6;
+  --zc-fg-muted: #9ca3b4;
+  --zc-fg-subtle: #6b7280;
+  --zc-border: #25273e;
+  --zc-border-subtle: #1b1e2d;
+
+  --zc-primary: #645ce8;
+  --zc-primary-hover: #847eed;
+  --zc-primary-fg: #ffffff;
+  --zc-primary-soft: #1b1a51;
+  --zc-primary-soft-fg: #d1cef8;
+  --zc-primary-ring: #4139bc;
+
+  --zc-menu-bg: #0d0f14;
+  --zc-menu-hover-bg: #171644;
+  --zc-menu-hover-fg: #f2f3fd;
+  --zc-menu-active-bg: #1e1c59;
+  --zc-menu-active-fg: #d1cef8;
+  --zc-menu-section-fg: #7684a3;
+
+  --zc-scrollbar-track: #0b0c22;
+  --zc-scrollbar-thumb: #25236d;
+  --zc-scrollbar-thumb-hover: #645ce8;
+
+  --zc-success: #34d399;
+  --zc-success-soft: #064e3b;
+  --zc-warning: #fbbf24;
+  --zc-warning-soft: #451a03;
+  --zc-danger: #f87171;
+  --zc-danger-soft: #450a0a;
+  --zc-info: #38bdf8;
+  --zc-info-soft: #082f49;
+}
+
+/* Dynamic themed scrollbars across the entire app */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--zc-scrollbar-thumb) var(--zc-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--zc-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--zc-scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--zc-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--zc-scrollbar-thumb-hover);
+}

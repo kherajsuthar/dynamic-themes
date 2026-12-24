@@ -1,0 +1,56 @@
+@import "./styles.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-primary-50: var(--zc-primary-50);
+  --color-primary-100: var(--zc-primary-100);
+  --color-primary-200: var(--zc-primary-200);
+  --color-primary-300: var(--zc-primary-300);
+  --color-primary-400: var(--zc-primary-400);
+  --color-primary-500: var(--zc-primary-500);
+  --color-primary-600: var(--zc-primary-600);
+  --color-primary-700: var(--zc-primary-700);
+  --color-primary-800: var(--zc-primary-800);
+  --color-primary-900: var(--zc-primary-900);
+  --color-primary-950: var(--zc-primary-950);
+
+  --color-bg: var(--zc-bg);
+  --color-shell: var(--zc-shell);
+  --color-surface: var(--zc-surface);
+  --color-surface-muted: var(--zc-surface-muted);
+  --color-backdrop: var(--zc-backdrop);
+
+  --color-fg: var(--zc-fg);
+  --color-fg-muted: var(--zc-fg-muted);
+  --color-fg-subtle: var(--zc-fg-subtle);
+  --color-border: var(--zc-border);
+  --color-border-subtle: var(--zc-border-subtle);
+
+  --color-primary: var(--zc-primary);
+  --color-primary-hover: var(--zc-primary-hover);
+  --color-primary-fg: var(--zc-primary-fg);
+  --color-primary-soft: var(--zc-primary-soft);
+  --color-primary-soft-fg: var(--zc-primary-soft-fg);
+  --color-primary-ring: var(--zc-primary-ring);
+
+  --color-menu-bg: var(--zc-menu-bg);
+  --color-menu-hover: var(--zc-menu-hover-bg);
+  --color-menu-hover-fg: var(--zc-menu-hover-fg);
+  --color-menu-active: var(--zc-menu-active-bg);
+  --color-menu-active-fg: var(--zc-menu-active-fg);
+  --color-menu-section: var(--zc-menu-section-fg);
+
+  --color-scrollbar-track: var(--zc-scrollbar-track);
+  --color-scrollbar-thumb: var(--zc-scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--zc-scrollbar-thumb-hover);
+
+  --color-success: var(--zc-success);
+  --color-success-soft: var(--zc-success-soft);
+  --color-warning: var(--zc-warning);
+  --color-warning-soft: var(--zc-warning-soft);
+  --color-danger: var(--zc-danger);
+  --color-danger-soft: var(--zc-danger-soft);
+  --color-info: var(--zc-info);
+  --color-info-soft: var(--zc-info-soft);
+}
