@@ -1,32 +1,34 @@
-# dynamic-themes
+# @kherajsuthar/dynamic-theme
 
-Reusable, runtime-customizable theme, full color scale (`50`–`950`), menu/background/scrollbar tokens, and light/dark mode package for React and Next.js.
+Reusable, runtime-customizable theme, full color scale (`50`–`950`), menu/background/scrollbar tokens, and light/dark mode package for **React.js**, **Next.js**, and **Electron.js**.
 
 ## Installation
 
 ```bash
-npm i dynamic-themes
+npm i @kherajsuthar/dynamic-theme
 ```
 
 ## Features
-- **Zero static colors in your app**: Use semantic Tailwind classes (`bg-bg`, `bg-shell`, `bg-surface`, `bg-menu-bg`, `bg-menu-active`, `text-menu-active-fg`, `bg-primary`, `bg-primary-50`..`bg-primary-950`, `border-border`, etc.) or import `themeColors` in JS/TS.
-- **Full-Project Theme Tinting**: Switching a theme (e.g. Crimson Red, Emerald, Ocean Blue, or any custom hex) updates the primary scale (`50` ultra-light → `950` ultra-dark), page & shell backgrounds, cards, borders, sidebar menus, and scrollbars together.
+- **Zero static colors in your app**: Use semantic Tailwind v4 classes (`bg-bg`, `bg-shell`, `bg-surface`, `bg-menu-bg`, `bg-menu-active`, `text-menu-active-fg`, `bg-primary`, `bg-primary-50`..`bg-primary-950`, `border-border`, etc.) or import `themeColors` in JS/TS.
+- **Neutral Page Background**: Page background stays calm (`#f3f1eb` light / `#12141a` dark) while cards, hover states, primary text, menus, and scrollbars adapt to the active theme.
 - **Light, Dark & System Modes**: Built-in `ThemeProvider` + `ThemeScript` (prevents SSR flash in Next.js).
-- **Runtime Customization**: Change theme preset or any primary hex color live via `useTheme()`.
+- **Runtime Customization & Easy Authoring**: Switch presets, set any primary hex color live via `useTheme().setPrimaryColor("#dc2626")`, or define new themes with `defineTheme(...)` and `extraPresets`.
 
-## Quick Setup (Next.js App Router)
+## Setup
 
-1. Import `dynamic-themes/styles.css` in your `globals.css`:
+### 1. Next.js (App Router + Tailwind v4)
+
+Import `@kherajsuthar/dynamic-theme/tailwind.css` in `globals.css`:
 ```css
 @import "tailwindcss";
-@import "dynamic-themes/styles.css";
+@import "@kherajsuthar/dynamic-theme/tailwind.css";
 ```
 
-2. Wrap your root layout in `ThemeProvider` and add `ThemeScript` to `<head>`:
+Wrap your root layout in `ThemeProvider` and add `ThemeScript` to `<head>`:
 ```tsx
-import { ThemeProvider, ThemeScript } from "dynamic-themes";
+import { ThemeProvider, ThemeScript } from "@kherajsuthar/dynamic-theme";
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -42,12 +44,35 @@ export default function RootLayout({ children }) {
 }
 ```
 
-3. Use `useTheme()` or `themeColors` anywhere:
+### 2. React.js (Vite / CRA) & Electron.js
+
+Import the pure CSS stylesheet (`@kherajsuthar/dynamic-theme/styles.css`) in your entry file:
 ```tsx
-import { useTheme, themeColors } from "dynamic-themes";
+import "@kherajsuthar/dynamic-theme/styles.css";
+import { ThemeProvider } from "@kherajsuthar/dynamic-theme";
+
+function App() {
+  return (
+    <ThemeProvider defaultMode="system" defaultPreset="indigo">
+      <YourApp />
+    </ThemeProvider>
+  );
+}
+```
+
+### 3. Usage in Components
+
+```tsx
+import { useTheme, themeColors, defineTheme } from "@kherajsuthar/dynamic-theme";
+
+const oceanTheme = defineTheme({
+  id: "ocean",
+  name: "Ocean",
+  primary: "#0284c7",
+});
 
 function MyComponent() {
-  const { toggleMode, setPrimaryColor, setPreset } = useTheme();
+  const { toggleMode, setPrimaryColor, setPreset, registerPreset } = useTheme();
   return (
     <button
       onClick={() => setPreset("red")}

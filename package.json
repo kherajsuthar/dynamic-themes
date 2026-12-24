@@ -1,5 +1,5 @@
 {
-  "name": "dynamic-themes",
+  "name": "@kherajsuthar/dynamic-theme",
   "version": "0.1.0",
   "description": "Reusable runtime-customizable dynamic theme, full color scale, menu/scrollbar/surface tokens, and light/dark mode system for React and Next.js",
   "type": "module",
@@ -31,7 +31,8 @@
     "react",
     "nextjs",
     "theme",
-    "dynamic-themes",
+    "dynamic-theme",
+    "@kherajsuthar/dynamic-theme",
     "dark-mode",
     "tailwind",
     "css-variables"
