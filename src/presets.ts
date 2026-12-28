@@ -1,5 +1,9 @@
 import { generateThemeFromPrimary } from "./colorUtils";
-import type { ThemePreset, ThemeTokens } from "./types";
+import type {
+  ThemePreset,
+  ThemeSurfaceStyleDefinition,
+  ThemeTokens,
+} from "./types";
 
 const DEFAULT_STATUS_LIGHT = {
   success: "#10b981",
@@ -43,6 +47,11 @@ export function defineTheme(preset: ThemePreset): ThemePreset {
 
 export const DEFAULT_PRESETS: ThemePreset[] = [
   {
+    id: "zobclinic",
+    name: "Medical Blue",
+    primary: "#1877f2",
+  },
+  {
     id: "indigo",
     name: "Indigo",
     primary: "#4f46e5",
@@ -81,5 +90,108 @@ export const DEFAULT_PRESETS: ThemePreset[] = [
     id: "amber",
     name: "Amber",
     primary: "#d97706",
+  },
+];
+
+export const SURFACE_STYLES: ThemeSurfaceStyleDefinition[] = [
+  {
+    id: "default",
+    name: "Default",
+    description: "Clean flat surfaces",
+  },
+  {
+    id: "glassmorphism",
+    name: "Glassmorphism",
+    description: "Frosted translucent glass surfaces",
+    light: {
+      bg: "#f3f1eb",
+      shell: "rgba(255, 255, 255, 0.56)",
+      surface: "rgba(255, 255, 255, 0.62)",
+      surfaceMuted: "rgba(255, 255, 255, 0.42)",
+      backdrop: "rgba(9, 9, 11, 0.30)",
+      fg: "#18181b",
+      fgMuted: "#52525b",
+      fgSubtle: "#71717a",
+      border: "rgba(255, 255, 255, 0.78)",
+      borderSubtle: "rgba(255, 255, 255, 0.45)",
+      menuBg: "rgba(255, 255, 255, 0.58)",
+    },
+    dark: {
+      bg: "#12141a",
+      shell: "rgba(24, 24, 27, 0.62)",
+      surface: "rgba(24, 24, 27, 0.66)",
+      surfaceMuted: "rgba(39, 39, 42, 0.52)",
+      backdrop: "rgba(0, 0, 0, 0.64)",
+      fg: "#f4f4f5",
+      fgMuted: "#a1a1aa",
+      fgSubtle: "#71717a",
+      border: "rgba(255, 255, 255, 0.14)",
+      borderSubtle: "rgba(255, 255, 255, 0.08)",
+      menuBg: "rgba(24, 24, 27, 0.64)",
+    },
+  },
+  {
+    id: "liquid-glass",
+    name: "Liquid Glass",
+    description: "iOS-style refractive liquid crystal glass",
+    light: {
+      bg: "#f3f1eb",
+      shell: "rgba(255, 255, 255, 0.44)",
+      surface: "rgba(255, 255, 255, 0.48)",
+      surfaceMuted: "rgba(255, 255, 255, 0.32)",
+      backdrop: "rgba(9, 9, 11, 0.24)",
+      fg: "#111113",
+      fgMuted: "#52525b",
+      fgSubtle: "#71717a",
+      border: "rgba(255, 255, 255, 0.86)",
+      borderSubtle: "rgba(255, 255, 255, 0.52)",
+      menuBg: "rgba(255, 255, 255, 0.46)",
+    },
+    dark: {
+      bg: "#12141a",
+      shell: "rgba(22, 22, 26, 0.52)",
+      surface: "rgba(26, 26, 30, 0.56)",
+      surfaceMuted: "rgba(39, 39, 44, 0.44)",
+      backdrop: "rgba(0, 0, 0, 0.60)",
+      fg: "#fafafa",
+      fgMuted: "#a1a1aa",
+      fgSubtle: "#71717a",
+      border: "rgba(255, 255, 255, 0.20)",
+      borderSubtle: "rgba(255, 255, 255, 0.10)",
+      menuBg: "rgba(22, 22, 26, 0.54)",
+    },
+  },
+  {
+    id: "neumorphism",
+    name: "Neumorphism",
+    description: "Soft extruded tactile surfaces",
+    light: {
+      bg: "#e4e9f2",
+      shell: "#e4e9f2",
+      surface: "#e4e9f2",
+      surfaceMuted: "#dce2ed",
+      fg: "#1e293b",
+      fgMuted: "#475569",
+      fgSubtle: "#64748b",
+      border: "#cdd5e3",
+      borderSubtle: "#d6deeb",
+      menuBg: "#e4e9f2",
+      menuItemHoverBg: "#dbe2ee",
+      menuItemActiveBg: "#d3dceb",
+    },
+    dark: {
+      bg: "#1e222b",
+      shell: "#1e222b",
+      surface: "#1e222b",
+      surfaceMuted: "#191c24",
+      fg: "#e2e8f0",
+      fgMuted: "#94a3b8",
+      fgSubtle: "#64748b",
+      border: "#2d3342",
+      borderSubtle: "#252a36",
+      menuBg: "#1e222b",
+      menuItemHoverBg: "#252a35",
+      menuItemActiveBg: "#2c3240",
+    },
   },
 ];

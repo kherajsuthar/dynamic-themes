@@ -17,6 +17,8 @@ export interface ThemeTokens {
 
   /** Main page background (lighter than shell in both modes) */
   bg: string;
+  /** Secondary crisp page background (e.g. pure white in light mode) */
+  bg2: string;
   /** Header & Sidebar shell background */
   shell: string;
   /** Card / elevated panel background */
@@ -71,18 +73,44 @@ export interface ThemeTokens {
 
 export type PartialThemeTokens = Partial<ThemeTokens>;
 
+export type ThemePresetVariant = "color" | "glassmorphism" | "liquid-glass" | "neumorphism";
+export type ThemeSurfaceStyle = "default" | "glassmorphism" | "liquid-glass" | "neumorphism";
+
+export interface ThemeSurfaceStyleDefinition {
+  id: ThemeSurfaceStyle;
+  name: string;
+  description: string;
+  light?: PartialThemeTokens;
+  dark?: PartialThemeTokens;
+}
+
 export interface ThemePreset {
   id: string;
   name: string;
   primary: string;
+  description?: string;
+  variant?: ThemePresetVariant;
   light?: PartialThemeTokens;
   dark?: PartialThemeTokens;
+}
+
+export interface ThemeWallpaper {
+  id: string;
+  name: string;
+  url: string;
+  darkUrl?: string;
+  preview: string;
+  darkPreview?: string;
 }
 
 export interface ThemeConfigInput {
   mode?: ThemeMode;
   preset?: string;
+  surfaceStyle?: ThemeSurfaceStyle;
   primaryColor?: string | null;
+  showBorders?: boolean;
+  wallpaper?: string;
+  customWallpaper?: string | null;
   customTokens?: {
     light?: PartialThemeTokens;
     dark?: PartialThemeTokens;
@@ -94,13 +122,24 @@ export interface ThemeContextValue {
   resolvedMode: ResolvedThemeMode;
   preset: string;
   presets: ThemePreset[];
+  surfaceStyle: ThemeSurfaceStyle;
   primaryColor: string;
   isCustomPrimary: boolean;
+  showBorders: boolean;
+  wallpaper: string;
+  wallpapers: ThemeWallpaper[];
+  customWallpaper: string | null;
+  activeWallpaperUrl: string | null;
   tokens: ThemeTokens;
   setMode: (mode: ThemeMode) => void;
   toggleMode: () => void;
   setPreset: (presetId: string) => void;
+  setSurfaceStyle: (style: ThemeSurfaceStyle) => void;
   setPrimaryColor: (hex: string) => void;
+  setShowBorders: (show: boolean) => void;
+  toggleBorders: () => void;
+  setWallpaper: (wallpaperId: string) => void;
+  setCustomWallpaper: (dataUrlOrUrl: string | null) => void;
   setCustomTokens: (tokens: {
     light?: PartialThemeTokens;
     dark?: PartialThemeTokens;

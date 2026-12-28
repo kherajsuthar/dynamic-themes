@@ -12,6 +12,11 @@ import React, {
 import { normalizeHex } from "./colorUtils";
 import { DEFAULT_PRESETS } from "./presets";
 import { applyTokensToElement, resolveThemeTokens } from "./tokens";
+import {
+  DEFAULT_GLASS_WALLPAPER_ID,
+  WALLPAPERS,
+  resolveWallpaperUrl,
+} from "./wallpapers";
 import type {
   PartialThemeTokens,
   ResolvedThemeMode,
@@ -19,6 +24,7 @@ import type {
   ThemeContextValue,
   ThemeMode,
   ThemePreset,
+  ThemeSurfaceStyle,
 } from "./types";
 
 const DEFAULT_STORAGE_KEY = "zobclinic-theme";
@@ -26,7 +32,11 @@ const DEFAULT_STORAGE_KEY = "zobclinic-theme";
 interface PersistedThemeState {
   mode: ThemeMode;
   preset: string;
+  surfaceStyle?: ThemeSurfaceStyle;
   primaryColor: string | null;
+  showBorders?: boolean;
+  wallpaper?: string;
+  customWallpaper?: string | null;
   customTokens?: {
     light?: PartialThemeTokens;
     dark?: PartialThemeTokens;
@@ -79,7 +89,10 @@ export interface ThemeProviderProps {
   children: React.ReactNode;
   defaultMode?: ThemeMode;
   defaultPreset?: string;
+  defaultSurfaceStyle?: ThemeSurfaceStyle;
   defaultPrimaryColor?: string | null;
+  defaultShowBorders?: boolean;
+  defaultWallpaper?: string;
   /** Override all built-in presets */
   presets?: ThemePreset[];
   /** Add extra custom themes alongside the built-in presets */
@@ -91,7 +104,10 @@ export function ThemeProvider({
   children,
   defaultMode = "system",
   defaultPreset = "indigo",
+  defaultSurfaceStyle = "default",
   defaultPrimaryColor = null,
+  defaultShowBorders = false,
+  defaultWallpaper = "none",
   presets = DEFAULT_PRESETS,
   extraPresets = [],
   storageKey = DEFAULT_STORAGE_KEY,
@@ -108,14 +124,25 @@ export function ThemeProvider({
       return {
         mode: stored.mode ?? defaultMode,
         preset: stored.preset ?? defaultPreset,
+        surfaceStyle: stored.surfaceStyle ?? defaultSurfaceStyle,
         primaryColor: stored.primaryColor ?? defaultPrimaryColor,
+        showBorders: stored.showBorders ?? defaultShowBorders,
+        wallpaper: stored.wallpaper ?? defaultWallpaper,
+        customWallpaper: stored.customWallpaper ?? null,
         customTokens: stored.customTokens,
       };
     }
     return {
       mode: defaultMode,
       preset: defaultPreset,
+      surfaceStyle: defaultSurfaceStyle,
       primaryColor: defaultPrimaryColor,
+      showBorders: defaultShowBorders,
+      wallpaper:
+        defaultSurfaceStyle === "glassmorphism" || defaultSurfaceStyle === "liquid-glass"
+          ? DEFAULT_GLASS_WALLPAPER_ID
+          : defaultWallpaper,
+      customWallpaper: null,
     };
   });
 
@@ -136,26 +163,52 @@ export function ThemeProvider({
     return state.mode;
   }, [state.mode, systemDark]);
 
+  const surfaceStyle: ThemeSurfaceStyle = state.surfaceStyle ?? "default";
+
   const tokens = useMemo(
     () =>
       resolveThemeTokens({
         mode: resolvedMode,
         presetId: state.preset,
+        surfaceStyle,
         presets: allPresets,
         customPrimaryColor: state.primaryColor,
         customTokens: state.customTokens,
       }),
-    [resolvedMode, state.preset, allPresets, state.primaryColor, state.customTokens]
+    [
+      resolvedMode,
+      state.preset,
+      surfaceStyle,
+      allPresets,
+      state.primaryColor,
+      state.customTokens,
+    ]
   );
+
+  const showBorders = Boolean(state.showBorders);
+  const wallpaper = state.wallpaper ?? "none";
+  const customWallpaper = state.customWallpaper ?? null;
+  const activeWallpaperUrl =
+    surfaceStyle === "neumorphism"
+      ? null
+      : resolveWallpaperUrl(wallpaper, customWallpaper, resolvedMode);
 
   useEffect(() => {
     applyTokensToElement(
       document.documentElement,
       tokens,
       resolvedMode,
-      state.preset
+      state.preset,
+      surfaceStyle
     );
-  }, [tokens, resolvedMode, state.preset]);
+    document.documentElement.dataset.zcBorders = showBorders ? "true" : "false";
+    document.documentElement.classList.toggle("zc-borders", showBorders);
+    document.documentElement.dataset.zcWallpaper = activeWallpaperUrl ? "true" : "false";
+    document.documentElement.style.setProperty(
+      "--zc-wallpaper",
+      activeWallpaperUrl ? `url("${activeWallpaperUrl}")` : "none"
+    );
+  }, [tokens, resolvedMode, state.preset, surfaceStyle, showBorders, activeWallpaperUrl]);
 
   const updateState = useCallback(
     (updater: (prev: PersistedThemeState) => PersistedThemeState) => {
@@ -197,6 +250,43 @@ export function ThemeProvider({
     [updateState]
   );
 
+  const setSurfaceStyle = useCallback(
+    (nextStyle: ThemeSurfaceStyle) => {
+      updateState((prev) => {
+        const isGlass = nextStyle === "glassmorphism" || nextStyle === "liquid-glass";
+        const prevWp = prev.wallpaper ?? "none";
+        const nextWp = isGlass && prevWp === "none" ? DEFAULT_GLASS_WALLPAPER_ID : prevWp;
+        return {
+          ...prev,
+          surfaceStyle: nextStyle,
+          wallpaper: nextWp,
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const setWallpaper = useCallback(
+    (wallpaperId: string) => {
+      updateState((prev) => ({
+        ...prev,
+        wallpaper: wallpaperId,
+      }));
+    },
+    [updateState]
+  );
+
+  const setCustomWallpaper = useCallback(
+    (dataUrlOrUrl: string | null) => {
+      updateState((prev) => ({
+        ...prev,
+        customWallpaper: dataUrlOrUrl,
+        wallpaper: dataUrlOrUrl ? "custom" : "none",
+      }));
+    },
+    [updateState]
+  );
+
   const setPrimaryColor = useCallback(
     (hex: string) => {
       const normalized = normalizeHex(hex);
@@ -208,6 +298,23 @@ export function ThemeProvider({
     },
     [updateState]
   );
+
+  const setShowBorders = useCallback(
+    (show: boolean) => {
+      updateState((prev) => ({
+        ...prev,
+        showBorders: Boolean(show),
+      }));
+    },
+    [updateState]
+  );
+
+  const toggleBorders = useCallback(() => {
+    updateState((prev) => ({
+      ...prev,
+      showBorders: !Boolean(prev.showBorders),
+    }));
+  }, [updateState]);
 
   const setCustomTokens = useCallback(
     (customTokens: {
@@ -244,12 +351,19 @@ export function ThemeProvider({
       updateState((prev) => ({
         mode: config.mode ?? prev.mode,
         preset: config.preset ?? prev.preset,
+        surfaceStyle: config.surfaceStyle ?? prev.surfaceStyle,
         primaryColor:
           config.primaryColor !== undefined
             ? config.primaryColor
               ? normalizeHex(config.primaryColor)
               : null
             : prev.primaryColor,
+        showBorders: config.showBorders ?? prev.showBorders,
+        wallpaper: config.wallpaper ?? prev.wallpaper,
+        customWallpaper:
+          config.customWallpaper !== undefined
+            ? config.customWallpaper
+            : prev.customWallpaper,
         customTokens: config.customTokens ?? prev.customTokens,
       }));
     },
@@ -260,12 +374,27 @@ export function ThemeProvider({
     const initial: PersistedThemeState = {
       mode: defaultMode,
       preset: defaultPreset,
+      surfaceStyle: defaultSurfaceStyle,
       primaryColor: defaultPrimaryColor,
+      showBorders: defaultShowBorders,
+      wallpaper:
+        defaultSurfaceStyle === "glassmorphism" || defaultSurfaceStyle === "liquid-glass"
+          ? DEFAULT_GLASS_WALLPAPER_ID
+          : defaultWallpaper,
+      customWallpaper: null,
       customTokens: undefined,
     };
     setState(initial);
     writeStoredTheme(storageKey, initial);
-  }, [defaultMode, defaultPreset, defaultPrimaryColor, storageKey]);
+  }, [
+    defaultMode,
+    defaultPreset,
+    defaultSurfaceStyle,
+    defaultPrimaryColor,
+    defaultShowBorders,
+    defaultWallpaper,
+    storageKey,
+  ]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
@@ -273,13 +402,24 @@ export function ThemeProvider({
       resolvedMode,
       preset: state.preset,
       presets: allPresets,
+      surfaceStyle,
       primaryColor: tokens.primary,
       isCustomPrimary: Boolean(state.primaryColor),
+      showBorders,
+      wallpaper,
+      wallpapers: WALLPAPERS,
+      customWallpaper,
+      activeWallpaperUrl,
       tokens,
       setMode,
       toggleMode,
       setPreset,
+      setSurfaceStyle,
       setPrimaryColor,
+      setShowBorders,
+      toggleBorders,
+      setWallpaper,
+      setCustomWallpaper,
       setCustomTokens,
       registerPreset,
       applyTheme,
@@ -288,14 +428,24 @@ export function ThemeProvider({
     [
       state.mode,
       state.preset,
+      surfaceStyle,
       state.primaryColor,
+      showBorders,
+      wallpaper,
+      customWallpaper,
+      activeWallpaperUrl,
       resolvedMode,
       allPresets,
       tokens,
       setMode,
       toggleMode,
       setPreset,
+      setSurfaceStyle,
       setPrimaryColor,
+      setShowBorders,
+      toggleBorders,
+      setWallpaper,
+      setCustomWallpaper,
       setCustomTokens,
       registerPreset,
       applyTheme,

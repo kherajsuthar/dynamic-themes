@@ -116,3 +116,349 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--zc-scrollbar-thumb-hover);
 }
+
+/* Optional global borders mode toggled via ThemeProvider (showBorders) */
+html[data-zc-borders="true"] {
+  --rdt-container-border: 1px solid var(--zc-border);
+  --rdt-card-border: 1px solid var(--zc-border);
+  --rdt-toolbar-border: 1px solid var(--zc-border);
+  --rdt-action-btn-border: 1px solid var(--zc-border);
+}
+
+html[data-zc-borders="true"] .zui-img-wrap {
+  border: 1px solid var(--zc-border);
+}
+
+html[data-zc-borders="true"] .rounded-2xl.bg-surface {
+  border: 1px solid var(--zc-border);
+}
+
+html[data-zc-borders="true"] aside {
+  border-right: 1px solid var(--zc-border);
+}
+
+html[data-zc-borders="true"] header {
+  border-bottom: 1px solid var(--zc-border);
+}
+
+/* ============================================================================
+   GLASSMORPHISM THEME PRESET
+   ============================================================================ */
+html[data-theme-style="glassmorphism"] {
+  --zc-glass-blur: blur(24px) saturate(160%);
+  --zc-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --zc-glass-shadow-sm: 0 6px 22px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.80);
+  --zc-glass-border: 1px solid rgba(255, 255, 255, 0.78);
+  --zc-glass-modal-bg: rgba(255, 255, 255, 0.84);
+  --rdt-bg: rgba(255, 255, 255, 0.58);
+  --rdt-card-bg: rgba(255, 255, 255, 0.60);
+  --rdt-toolbar-bg: transparent;
+  --rdt-header-bg: rgba(255, 255, 255, 0.52);
+  --rdt-row-hover-bg: rgba(255, 255, 255, 0.78);
+  --rdt-card-shadow: var(--zc-glass-shadow-sm);
+  --rdt-card-hover-shadow: var(--zc-glass-shadow);
+  --rdt-card-border: var(--zc-glass-border);
+  --rdt-container-border: none;
+}
+
+html[data-theme-style="glassmorphism"].dark {
+  --zc-glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --zc-glass-shadow-sm: 0 6px 24px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --zc-glass-border: 1px solid rgba(255, 255, 255, 0.14);
+  --zc-glass-modal-bg: rgba(24, 24, 27, 0.86);
+  --rdt-bg: rgba(24, 24, 27, 0.62);
+  --rdt-card-bg: rgba(24, 24, 27, 0.66);
+  --rdt-toolbar-bg: transparent;
+  --rdt-header-bg: rgba(32, 32, 36, 0.66);
+  --rdt-row-hover-bg: rgba(39, 39, 42, 0.74);
+}
+
+html[data-theme-style="glassmorphism"] body,
+html[data-theme-style="glassmorphism"].dark body {
+  background-color: var(--zc-bg);
+  background-image: none;
+}
+
+/* Allow the body aurora mesh to shine through page wrappers */
+html[data-theme-style="glassmorphism"] .bg-bg {
+  background-color: transparent !important;
+}
+
+html[data-theme-style="glassmorphism"] aside,
+html[data-theme-style="glassmorphism"] header,
+html[data-theme-style="glassmorphism"] .bg-surface,
+html[data-theme-style="glassmorphism"] .bg-shell,
+html[data-theme-style="glassmorphism"] .rdt-table-wrapper,
+html[data-theme-style="glassmorphism"] .rdt-card {
+  backdrop-filter: var(--zc-glass-blur);
+  -webkit-backdrop-filter: var(--zc-glass-blur);
+  box-shadow: var(--zc-glass-shadow-sm);
+  border: var(--zc-glass-border);
+}
+
+html[data-theme-style="glassmorphism"] .rdt-table-wrapper {
+  background: var(--rdt-bg);
+  border-radius: var(--rdt-radius-lg, 14px);
+}
+
+html[data-theme-style="glassmorphism"] .rounded-2xl.bg-surface:hover,
+html[data-theme-style="glassmorphism"] .rdt-card:hover {
+  box-shadow: var(--zc-glass-shadow);
+}
+
+html[data-theme-style="glassmorphism"] aside {
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+}
+
+html[data-theme-style="glassmorphism"] header {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+html[data-theme-style="glassmorphism"] .zui-modal-panel,
+html[data-theme-style="glassmorphism"] .rdt-dropdown,
+html[data-theme-style="glassmorphism"] .rdt-context-menu {
+  background: var(--zc-glass-modal-bg) !important;
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: var(--zc-glass-shadow);
+  border: var(--zc-glass-border);
+}
+
+html[data-theme-style="glassmorphism"] .zui-input-box,
+html[data-theme-style="glassmorphism"] .rdt-search-input {
+  background: var(--zc-surface-muted);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--zc-glass-border);
+}
+
+/* ============================================================================
+   LIQUID GLASS THEME PRESET (iOS-style refractive crystal glass)
+   ============================================================================ */
+html[data-theme-style="liquid-glass"] {
+  --zc-lg-blur: blur(30px) saturate(180%) brightness(1.04);
+  --zc-lg-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.09),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.40),
+    inset 1px 0 0 rgba(255, 255, 255, 0.65);
+  --zc-lg-shadow-sm:
+    0 8px 26px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.32);
+  --zc-lg-border: 1px solid rgba(255, 255, 255, 0.86);
+  --zc-lg-modal-bg: rgba(255, 255, 255, 0.78);
+  --rdt-bg: rgba(255, 255, 255, 0.46);
+  --rdt-card-bg: rgba(255, 255, 255, 0.48);
+  --rdt-toolbar-bg: transparent;
+  --rdt-header-bg: rgba(255, 255, 255, 0.42);
+  --rdt-row-hover-bg: rgba(255, 255, 255, 0.68);
+  --rdt-card-shadow: var(--zc-lg-shadow-sm);
+  --rdt-card-hover-shadow: var(--zc-lg-shadow);
+  --rdt-card-border: var(--zc-lg-border);
+  --rdt-container-border: none;
+}
+
+html[data-theme-style="liquid-glass"].dark {
+  --zc-lg-blur: blur(32px) saturate(185%) brightness(1.06);
+  --zc-lg-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.56),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  --zc-lg-shadow-sm:
+    0 8px 28px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --zc-lg-border: 1px solid rgba(255, 255, 255, 0.20);
+  --zc-lg-modal-bg: rgba(22, 22, 26, 0.80);
+  --rdt-bg: rgba(26, 26, 30, 0.52);
+  --rdt-card-bg: rgba(26, 26, 30, 0.56);
+  --rdt-toolbar-bg: transparent;
+  --rdt-header-bg: rgba(32, 32, 37, 0.54);
+  --rdt-row-hover-bg: rgba(42, 42, 48, 0.68);
+}
+
+html[data-theme-style="liquid-glass"] body,
+html[data-theme-style="liquid-glass"].dark body {
+  background-color: var(--zc-bg);
+  background-image: none;
+}
+
+html[data-theme-style="liquid-glass"] .bg-bg {
+  background-color: transparent !important;
+}
+
+html[data-theme-style="liquid-glass"] aside,
+html[data-theme-style="liquid-glass"] header,
+html[data-theme-style="liquid-glass"] .bg-surface,
+html[data-theme-style="liquid-glass"] .bg-shell,
+html[data-theme-style="liquid-glass"] .rdt-table-wrapper,
+html[data-theme-style="liquid-glass"] .rdt-card {
+  backdrop-filter: var(--zc-lg-blur);
+  -webkit-backdrop-filter: var(--zc-lg-blur);
+  box-shadow: var(--zc-lg-shadow-sm);
+  border: var(--zc-lg-border);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background-color 220ms ease;
+}
+
+html[data-theme-style="liquid-glass"] .rdt-table-wrapper {
+  background: var(--rdt-bg);
+  border-radius: var(--rdt-radius-lg, 14px);
+}
+
+html[data-theme-style="liquid-glass"] .rounded-2xl.bg-surface:hover,
+html[data-theme-style="liquid-glass"] .rdt-card:hover {
+  box-shadow: var(--zc-lg-shadow);
+}
+
+html[data-theme-style="liquid-glass"] aside {
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+}
+
+html[data-theme-style="liquid-glass"] header {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+html[data-theme-style="liquid-glass"] .zui-modal-panel,
+html[data-theme-style="liquid-glass"] .rdt-dropdown,
+html[data-theme-style="liquid-glass"] .rdt-context-menu {
+  background: var(--zc-lg-modal-bg) !important;
+  backdrop-filter: blur(34px) saturate(215%);
+  -webkit-backdrop-filter: blur(34px) saturate(215%);
+  box-shadow: var(--zc-lg-shadow);
+  border: var(--zc-lg-border);
+}
+
+html[data-theme-style="liquid-glass"] .zui-input-box,
+html[data-theme-style="liquid-glass"] .rdt-search-input {
+  background: var(--zc-surface-muted);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: var(--zc-lg-border);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme-style="liquid-glass"] .zui-btn:active,
+html[data-theme-style="liquid-glass"] .rdt-btn:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================================
+   BACKGROUND WALLPAPER SUPPORT (Active on Default, Glass, and Liquid Glass;
+   intentionally disabled on Neumorphism)
+   ============================================================================ */
+html[data-zc-wallpaper="true"]:not([data-theme-style="neumorphism"]) body {
+  background-color: var(--zc-bg);
+  background-image: var(--zc-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+html[data-zc-wallpaper="true"]:not([data-theme-style="neumorphism"]) .bg-bg {
+  background-color: transparent !important;
+}
+
+/* ============================================================================
+   NEUMORPHISM THEME PRESET
+   ============================================================================ */
+html[data-theme-style="neumorphism"] {
+  --zc-neu-shadow: 7px 7px 16px #c5ccd9, -7px -7px 16px #ffffff;
+  --zc-neu-shadow-sm: 4px 4px 9px #c5ccd9, -4px -4px 9px #ffffff;
+  --zc-neu-inset: inset 4px 4px 9px #c5ccd9, inset -4px -4px 9px #ffffff;
+  --zc-neu-inset-sm: inset 2px 2px 5px #c5ccd9, inset -2px -2px 5px #ffffff;
+  --rdt-bg: #e4e9f2;
+  --rdt-card-bg: #e4e9f2;
+  --rdt-toolbar-bg: transparent;
+  --rdt-header-bg: #dde3ee;
+  --rdt-row-hover-bg: #dce2ed;
+  --rdt-card-shadow: var(--zc-neu-shadow-sm);
+  --rdt-card-hover-shadow: var(--zc-neu-shadow);
+  --rdt-container-shadow: var(--zc-neu-shadow);
+  --rdt-card-border: none;
+  --rdt-container-border: none;
+}
+
+html[data-theme-style="neumorphism"].dark {
+  --zc-neu-shadow: 7px 7px 16px #14171d, -7px -7px 16px #282d39;
+  --zc-neu-shadow-sm: 4px 4px 9px #14171d, -4px -4px 9px #282d39;
+  --zc-neu-inset: inset 4px 4px 9px #14171d, inset -4px -4px 9px #282d39;
+  --zc-neu-inset-sm: inset 2px 2px 5px #14171d, inset -2px -2px 5px #282d39;
+  --rdt-bg: #1e222b;
+  --rdt-card-bg: #1e222b;
+  --rdt-toolbar-bg: transparent;
+  --rdt-header-bg: #191c24;
+  --rdt-row-hover-bg: #242934;
+}
+
+html[data-theme-style="neumorphism"] .rounded-2xl.bg-surface,
+html[data-theme-style="neumorphism"] .rdt-table-wrapper,
+html[data-theme-style="neumorphism"] .rdt-card,
+html[data-theme-style="neumorphism"] .zui-modal-panel {
+  background-color: var(--zc-surface);
+  box-shadow: var(--zc-neu-shadow);
+  border-color: transparent;
+}
+
+html[data-theme-style="neumorphism"] .rdt-table-wrapper {
+  border-radius: var(--rdt-radius-lg, 14px);
+}
+
+html[data-theme-style="neumorphism"] aside {
+  background-color: var(--zc-shell);
+  box-shadow: 4px 0 14px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme-style="neumorphism"].dark aside {
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme-style="neumorphism"] header {
+  background-color: var(--zc-shell);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+html[data-theme-style="neumorphism"].dark header {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme-style="neumorphism"] .rdt-btn,
+html[data-theme-style="neumorphism"] .zui-btn:not(.zui-btn-ghost):not(.zui-btn-link) {
+  box-shadow: var(--zc-neu-shadow-sm);
+  border-color: transparent;
+}
+
+html[data-theme-style="neumorphism"] .rdt-btn:active,
+html[data-theme-style="neumorphism"] .zui-btn:not(.zui-btn-ghost):not(.zui-btn-link):active {
+  box-shadow: var(--zc-neu-inset-sm);
+}
+
+html[data-theme-style="neumorphism"] .zui-input-box,
+html[data-theme-style="neumorphism"] .rdt-search-input,
+html[data-theme-style="neumorphism"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+html[data-theme-style="neumorphism"] textarea,
+html[data-theme-style="neumorphism"] select {
+  background-color: var(--zc-bg);
+  box-shadow: var(--zc-neu-inset-sm);
+  border-color: transparent;
+}
+
+html[data-theme-style="neumorphism"] .zui-input-box:focus-within,
+html[data-theme-style="neumorphism"] .rdt-search-input:focus {
+  border-color: var(--zc-primary);
+}
+
+html[data-theme-style="neumorphism"][data-zc-borders="true"] .rounded-2xl.bg-surface,
+html[data-theme-style="neumorphism"][data-zc-borders="true"] .rdt-card {
+  border: 1px solid var(--zc-border);
+}

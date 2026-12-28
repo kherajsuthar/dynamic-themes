@@ -16,6 +16,7 @@
   --color-primary-950: var(--zc-primary-950);
 
   --color-bg: var(--zc-bg);
+  --color-bg-2: var(--zc-bg-2);
   --color-shell: var(--zc-shell);
   --color-surface: var(--zc-surface);
   --color-surface-muted: var(--zc-surface-muted);

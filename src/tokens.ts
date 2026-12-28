@@ -1,9 +1,15 @@
 import { generateThemeFromPrimary, normalizeHex } from "./colorUtils";
-import { BASE_DARK_TOKENS, BASE_LIGHT_TOKENS, DEFAULT_PRESETS } from "./presets";
+import {
+  BASE_DARK_TOKENS,
+  BASE_LIGHT_TOKENS,
+  DEFAULT_PRESETS,
+  SURFACE_STYLES,
+} from "./presets";
 import type {
   PartialThemeTokens,
   ResolvedThemeMode,
   ThemePreset,
+  ThemeSurfaceStyle,
   ThemeTokens,
 } from "./types";
 
@@ -21,6 +27,7 @@ export const TOKEN_TO_CSS_VAR: Record<keyof ThemeTokens, string> = {
   primary950: "--zc-primary-950",
 
   bg: "--zc-bg",
+  bg2: "--zc-bg-2",
   shell: "--zc-shell",
   surface: "--zc-surface",
   surfaceMuted: "--zc-surface-muted",
@@ -78,6 +85,7 @@ export const themeColors: Record<keyof ThemeTokens, string> = {
   primary950: "var(--zc-primary-950)",
 
   bg: "var(--zc-bg)",
+  bg2: "var(--zc-bg-2)",
   shell: "var(--zc-shell)",
   surface: "var(--zc-surface)",
   surfaceMuted: "var(--zc-surface-muted)",
@@ -120,6 +128,7 @@ export const themeColors: Record<keyof ThemeTokens, string> = {
 export function resolveThemeTokens(options: {
   mode: ResolvedThemeMode;
   presetId: string;
+  surfaceStyle?: ThemeSurfaceStyle;
   presets?: ThemePreset[];
   customPrimaryColor?: string | null;
   customTokens?: {
@@ -130,6 +139,7 @@ export function resolveThemeTokens(options: {
   const {
     mode,
     presetId,
+    surfaceStyle = "default",
     presets = DEFAULT_PRESETS,
     customPrimaryColor,
     customTokens,
@@ -145,6 +155,8 @@ export function resolveThemeTokens(options: {
 
   const generatedPalette = generateThemeFromPrimary(effectivePrimary, mode);
   const presetOverrides = mode === "dark" ? preset?.dark : preset?.light;
+  const styleDef = SURFACE_STYLES.find((s) => s.id === surfaceStyle);
+  const styleOverrides = mode === "dark" ? styleDef?.dark : styleDef?.light;
   const userOverrides =
     mode === "dark" ? customTokens?.dark : customTokens?.light;
 
@@ -152,6 +164,7 @@ export function resolveThemeTokens(options: {
     ...base,
     ...generatedPalette,
     ...presetOverrides,
+    ...styleOverrides,
     ...userOverrides,
   };
 }
@@ -160,11 +173,13 @@ export function applyTokensToElement(
   element: HTMLElement,
   tokens: ThemeTokens,
   mode: ResolvedThemeMode,
-  presetId: string
+  presetId: string,
+  surfaceStyle: ThemeSurfaceStyle = "default"
 ): void {
   element.classList.toggle("dark", mode === "dark");
   element.dataset.themeMode = mode;
   element.dataset.themePreset = presetId;
+  element.dataset.themeStyle = surfaceStyle;
   element.style.colorScheme = mode;
 
   (Object.keys(TOKEN_TO_CSS_VAR) as Array<keyof ThemeTokens>).forEach(

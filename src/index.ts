@@ -8,6 +8,7 @@ export {
   BASE_DARK_TOKENS,
   BASE_LIGHT_TOKENS,
   DEFAULT_PRESETS,
+  SURFACE_STYLES,
   defineTheme,
 } from "./presets";
 
@@ -28,6 +29,13 @@ export {
   rgbToHex,
 } from "./colorUtils";
 
+export {
+  DEFAULT_GLASS_WALLPAPER_ID,
+  WALLPAPERS,
+  compressWallpaperFile,
+  resolveWallpaperUrl,
+} from "./wallpapers";
+
 export type {
   PartialThemeTokens,
   ResolvedThemeMode,
@@ -35,5 +43,9 @@ export type {
   ThemeContextValue,
   ThemeMode,
   ThemePreset,
+  ThemePresetVariant,
+  ThemeSurfaceStyle,
+  ThemeSurfaceStyleDefinition,
   ThemeTokens,
+  ThemeWallpaper,
 } from "./types";

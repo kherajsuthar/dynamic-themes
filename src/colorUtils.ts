@@ -9,9 +9,9 @@ export function normalizeHex(hex: string): string | null {
   const full =
     raw.length === 3
       ? raw
-          .split("")
-          .map((c) => c + c)
-          .join("")
+        .split("")
+        .map((c) => c + c)
+        .join("")
       : raw;
   return `#${full.toLowerCase()}`;
 }
@@ -92,6 +92,7 @@ export function generateThemeFromPrimary(
   if (mode === "dark") {
     // Constant calm dark page background; cards slightly dimmer; header/sidebar match card surface
     const bg = "#12141a";
+    const bg2 = "#12141a";
     const surface = "#0d0f14";
     const surfaceMuted = "#1a1d26";
     const shell = surface;
@@ -112,6 +113,7 @@ export function generateThemeFromPrimary(
       primary950,
 
       bg,
+      bg2,
       shell,
       surface,
       surfaceMuted,
@@ -144,8 +146,9 @@ export function generateThemeFromPrimary(
   }
 
   // Light mode: dimmer warm page bg (#f3f1eb), brighter warm cards/header/sidebar (#fbfaf7),
-  // while hover states, primary text, active menus, borders, and scrollbars reflect the active theme.
+  // plus crisp secondary bg2 (#ffffff) for public/web pages.
   const bg = "#f3f1eb";
+  const bg2 = "#ffffff";
   const surface = "#fbfaf7";
   const surfaceMuted = "#ebe8e0";
   const shell = surface;
@@ -166,6 +169,7 @@ export function generateThemeFromPrimary(
     primary950,
 
     bg,
+    bg2,
     shell,
     surface,
     surfaceMuted,

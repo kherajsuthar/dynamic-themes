@@ -24,6 +24,16 @@ export function ThemeScript({
     var root = document.documentElement;
     root.classList.toggle('dark', isDark);
     root.style.colorScheme = isDark ? 'dark' : 'light';
+    if (parsed && parsed.preset) {
+      root.dataset.themePreset = parsed.preset;
+    }
+    if (parsed && parsed.surfaceStyle) {
+      root.dataset.themeStyle = parsed.surfaceStyle;
+    }
+    if (parsed && typeof parsed.showBorders === 'boolean') {
+      root.dataset.zcBorders = parsed.showBorders ? 'true' : 'false';
+      root.classList.toggle('zc-borders', parsed.showBorders);
+    }
   } catch (e) {}
 })();
 `.trim();
