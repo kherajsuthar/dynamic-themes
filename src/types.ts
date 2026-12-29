@@ -75,6 +75,7 @@ export type PartialThemeTokens = Partial<ThemeTokens>;
 
 export type ThemePresetVariant = "color" | "glassmorphism" | "liquid-glass" | "neumorphism";
 export type ThemeSurfaceStyle = "default" | "glassmorphism" | "liquid-glass" | "neumorphism";
+export type ThemeRadiusScale = "min" | "medium" | "large";
 
 export interface ThemeSurfaceStyleDefinition {
   id: ThemeSurfaceStyle;
@@ -107,6 +108,7 @@ export interface ThemeConfigInput {
   mode?: ThemeMode;
   preset?: string;
   surfaceStyle?: ThemeSurfaceStyle;
+  radiusScale?: ThemeRadiusScale;
   primaryColor?: string | null;
   showBorders?: boolean;
   wallpaper?: string;
@@ -123,6 +125,7 @@ export interface ThemeContextValue {
   preset: string;
   presets: ThemePreset[];
   surfaceStyle: ThemeSurfaceStyle;
+  radiusScale: ThemeRadiusScale;
   primaryColor: string;
   isCustomPrimary: boolean;
   showBorders: boolean;
@@ -135,6 +138,7 @@ export interface ThemeContextValue {
   toggleMode: () => void;
   setPreset: (presetId: string) => void;
   setSurfaceStyle: (style: ThemeSurfaceStyle) => void;
+  setRadiusScale: (scale: ThemeRadiusScale) => void;
   setPrimaryColor: (hex: string) => void;
   setShowBorders: (show: boolean) => void;
   toggleBorders: () => void;

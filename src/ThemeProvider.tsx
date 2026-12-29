@@ -24,6 +24,7 @@ import type {
   ThemeContextValue,
   ThemeMode,
   ThemePreset,
+  ThemeRadiusScale,
   ThemeSurfaceStyle,
 } from "./types";
 
@@ -33,6 +34,7 @@ interface PersistedThemeState {
   mode: ThemeMode;
   preset: string;
   surfaceStyle?: ThemeSurfaceStyle;
+  radiusScale?: ThemeRadiusScale;
   primaryColor: string | null;
   showBorders?: boolean;
   wallpaper?: string;
@@ -90,6 +92,7 @@ export interface ThemeProviderProps {
   defaultMode?: ThemeMode;
   defaultPreset?: string;
   defaultSurfaceStyle?: ThemeSurfaceStyle;
+  defaultRadiusScale?: ThemeRadiusScale;
   defaultPrimaryColor?: string | null;
   defaultShowBorders?: boolean;
   defaultWallpaper?: string;
@@ -105,6 +108,7 @@ export function ThemeProvider({
   defaultMode = "system",
   defaultPreset = "indigo",
   defaultSurfaceStyle = "default",
+  defaultRadiusScale = "medium",
   defaultPrimaryColor = null,
   defaultShowBorders = false,
   defaultWallpaper = "none",
@@ -125,6 +129,7 @@ export function ThemeProvider({
         mode: stored.mode ?? defaultMode,
         preset: stored.preset ?? defaultPreset,
         surfaceStyle: stored.surfaceStyle ?? defaultSurfaceStyle,
+        radiusScale: stored.radiusScale ?? defaultRadiusScale,
         primaryColor: stored.primaryColor ?? defaultPrimaryColor,
         showBorders: stored.showBorders ?? defaultShowBorders,
         wallpaper: stored.wallpaper ?? defaultWallpaper,
@@ -136,6 +141,7 @@ export function ThemeProvider({
       mode: defaultMode,
       preset: defaultPreset,
       surfaceStyle: defaultSurfaceStyle,
+      radiusScale: defaultRadiusScale,
       primaryColor: defaultPrimaryColor,
       showBorders: defaultShowBorders,
       wallpaper:
@@ -164,6 +170,7 @@ export function ThemeProvider({
   }, [state.mode, systemDark]);
 
   const surfaceStyle: ThemeSurfaceStyle = state.surfaceStyle ?? "default";
+  const radiusScale: ThemeRadiusScale = state.radiusScale ?? defaultRadiusScale;
 
   const tokens = useMemo(
     () =>
@@ -203,12 +210,13 @@ export function ThemeProvider({
     );
     document.documentElement.dataset.zcBorders = showBorders ? "true" : "false";
     document.documentElement.classList.toggle("zc-borders", showBorders);
+    document.documentElement.dataset.zcRadius = radiusScale;
     document.documentElement.dataset.zcWallpaper = activeWallpaperUrl ? "true" : "false";
     document.documentElement.style.setProperty(
       "--zc-wallpaper",
       activeWallpaperUrl ? `url("${activeWallpaperUrl}")` : "none"
     );
-  }, [tokens, resolvedMode, state.preset, surfaceStyle, showBorders, activeWallpaperUrl]);
+  }, [tokens, resolvedMode, state.preset, surfaceStyle, radiusScale, showBorders, activeWallpaperUrl]);
 
   const updateState = useCallback(
     (updater: (prev: PersistedThemeState) => PersistedThemeState) => {
@@ -262,6 +270,16 @@ export function ThemeProvider({
           wallpaper: nextWp,
         };
       });
+    },
+    [updateState]
+  );
+
+  const setRadiusScale = useCallback(
+    (nextRadius: ThemeRadiusScale) => {
+      updateState((prev) => ({
+        ...prev,
+        radiusScale: nextRadius,
+      }));
     },
     [updateState]
   );
@@ -352,6 +370,7 @@ export function ThemeProvider({
         mode: config.mode ?? prev.mode,
         preset: config.preset ?? prev.preset,
         surfaceStyle: config.surfaceStyle ?? prev.surfaceStyle,
+        radiusScale: config.radiusScale ?? prev.radiusScale,
         primaryColor:
           config.primaryColor !== undefined
             ? config.primaryColor
@@ -375,6 +394,7 @@ export function ThemeProvider({
       mode: defaultMode,
       preset: defaultPreset,
       surfaceStyle: defaultSurfaceStyle,
+      radiusScale: defaultRadiusScale,
       primaryColor: defaultPrimaryColor,
       showBorders: defaultShowBorders,
       wallpaper:
@@ -390,6 +410,7 @@ export function ThemeProvider({
     defaultMode,
     defaultPreset,
     defaultSurfaceStyle,
+    defaultRadiusScale,
     defaultPrimaryColor,
     defaultShowBorders,
     defaultWallpaper,
@@ -403,6 +424,7 @@ export function ThemeProvider({
       preset: state.preset,
       presets: allPresets,
       surfaceStyle,
+      radiusScale,
       primaryColor: tokens.primary,
       isCustomPrimary: Boolean(state.primaryColor),
       showBorders,
@@ -415,6 +437,7 @@ export function ThemeProvider({
       toggleMode,
       setPreset,
       setSurfaceStyle,
+      setRadiusScale,
       setPrimaryColor,
       setShowBorders,
       toggleBorders,
@@ -429,6 +452,7 @@ export function ThemeProvider({
       state.mode,
       state.preset,
       surfaceStyle,
+      radiusScale,
       state.primaryColor,
       showBorders,
       wallpaper,
@@ -441,6 +465,7 @@ export function ThemeProvider({
       toggleMode,
       setPreset,
       setSurfaceStyle,
+      setRadiusScale,
       setPrimaryColor,
       setShowBorders,
       toggleBorders,

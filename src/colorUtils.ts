@@ -90,14 +90,14 @@ export function generateThemeFromPrimary(
   const primary950 = mixHex(base, "#000000", 0.74);
 
   if (mode === "dark") {
-    // Constant calm dark page background; cards slightly dimmer; header/sidebar match card surface
-    const bg = "#12141a";
-    const bg2 = "#12141a";
-    const surface = "#0d0f14";
-    const surfaceMuted = "#1a1d26";
+    // Deep zinc dark palette: #09090b page bg, #111114 card/surface, #27272a border for all primaries
+    const bg = "#09090b";
+    const bg2 = "#09090b";
+    const surface = "#111114";
+    const surfaceMuted = "#18181b";
     const shell = surface;
-    const border = mixHex("#232734", primary800, 0.28);
-    const borderSubtle = mixHex("#1b1f2a", primary900, 0.22);
+    const border = "#27272a";
+    const borderSubtle = "#1f1f23";
 
     return {
       primary50,
@@ -120,8 +120,8 @@ export function generateThemeFromPrimary(
       backdrop: "rgba(2, 6, 23, 0.65)",
 
       fg: "#f4f4f6",
-      fgMuted: "#9ca3b4",
-      fgSubtle: "#6b7280",
+      fgMuted: "#a1a1aa",
+      fgSubtle: "#71717a",
       border,
       borderSubtle,
 
@@ -133,11 +133,11 @@ export function generateThemeFromPrimary(
       primaryRing: primary700,
 
       menuBg: shell,
-      menuItemHoverBg: mixHex(shell, primary600, 0.16),
+      menuItemHoverBg: mixHex(surface, primary600, 0.14),
       menuItemHoverFg: primary100,
-      menuItemActiveBg: mixHex(shell, primary600, 0.26),
+      menuItemActiveBg: mixHex(bg, primary800, 0.28),
       menuItemActiveFg: primary200,
-      menuSectionFg: "#71798a",
+      menuSectionFg: "#71717a",
 
       scrollbarTrack: shell,
       scrollbarThumb: mixHex(shell, primary600, 0.42),

@@ -44,6 +44,7 @@ export type {
   ThemeMode,
   ThemePreset,
   ThemePresetVariant,
+  ThemeRadiusScale,
   ThemeSurfaceStyle,
   ThemeSurfaceStyleDefinition,
   ThemeTokens,

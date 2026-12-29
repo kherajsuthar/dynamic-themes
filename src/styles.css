@@ -52,17 +52,18 @@
 }
 
 .dark {
-  --zc-bg: #12141a;
-  --zc-shell: #0d0f14;
-  --zc-surface: #0d0f14;
-  --zc-surface-muted: #1a1d26;
+  --zc-bg: #09090b;
+  --zc-bg-2: #09090b;
+  --zc-shell: #111114;
+  --zc-surface: #111114;
+  --zc-surface-muted: #18181b;
   --zc-backdrop: rgba(2, 6, 23, 0.65);
 
   --zc-fg: #f4f4f6;
-  --zc-fg-muted: #9ca3b4;
-  --zc-fg-subtle: #6b7280;
-  --zc-border: #25273e;
-  --zc-border-subtle: #1b1e2d;
+  --zc-fg-muted: #a1a1aa;
+  --zc-fg-subtle: #71717a;
+  --zc-border: #27272a;
+  --zc-border-subtle: #1f1f23;
 
   --zc-primary: #645ce8;
   --zc-primary-hover: #847eed;
@@ -71,7 +72,7 @@
   --zc-primary-soft-fg: #d1cef8;
   --zc-primary-ring: #4139bc;
 
-  --zc-menu-bg: #0d0f14;
+  --zc-menu-bg: #111114;
   --zc-menu-hover-bg: #171644;
   --zc-menu-hover-fg: #f2f3fd;
   --zc-menu-active-bg: #1e1c59;
@@ -118,27 +119,102 @@
 }
 
 /* Optional global borders mode toggled via ThemeProvider (showBorders) */
-html[data-zc-borders="true"] {
-  --rdt-container-border: 1px solid var(--zc-border);
+/* Excluded on liquid-glass & neumorphism so forced borders never break those surface styles */
+html[data-zc-borders="true"]:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) {
+  --rdt-table-border: 1px solid var(--zc-border);
   --rdt-card-border: 1px solid var(--zc-border);
-  --rdt-toolbar-border: 1px solid var(--zc-border);
   --rdt-action-btn-border: 1px solid var(--zc-border);
 }
 
-html[data-zc-borders="true"] .zui-img-wrap {
+html[data-zc-borders="true"]:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) .zui-img-wrap {
   border: 1px solid var(--zc-border);
 }
 
-html[data-zc-borders="true"] .rounded-2xl.bg-surface {
+html[data-zc-borders="true"]:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) .rounded-2xl.bg-surface {
   border: 1px solid var(--zc-border);
 }
 
-html[data-zc-borders="true"] aside {
+html[data-zc-borders="true"]:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) aside {
   border-right: 1px solid var(--zc-border);
 }
 
-html[data-zc-borders="true"] header {
+html[data-zc-borders="true"]:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) header {
   border-bottom: 1px solid var(--zc-border);
+}
+
+/* Thin primary-tinted border on hover; slightly darker active/selected state */
+html:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) .rounded-2xl.bg-surface:hover,
+html:not([data-theme-style="liquid-glass"]):not([data-theme-style="neumorphism"]) .rdt-card:hover {
+  border-color: color-mix(in srgb, var(--zc-primary) 55%, var(--zc-border));
+}
+
+/* Global Border Radius Scale (min | medium | large) */
+html[data-zc-radius="min"] {
+  --zc-radius-sm: 4px;
+  --zc-radius-md: 6px;
+  --zc-radius-lg: 8px;
+  --zc-radius-xl: 10px;
+  --rdt-radius-sm: 4px;
+  --rdt-radius-md: 6px;
+  --rdt-radius-lg: 8px;
+}
+
+html[data-zc-radius="min"] .rounded-2xl {
+  border-radius: 10px !important;
+}
+
+html[data-zc-radius="min"] .rounded-xl {
+  border-radius: 6px !important;
+}
+
+html[data-zc-radius="min"] .rounded-lg {
+  border-radius: 4px !important;
+}
+
+html[data-zc-radius="min"] .zui-btn:not(.zui-btn-rounded-full),
+html[data-zc-radius="min"] .zui-input-box,
+html[data-zc-radius="min"] .zui-modal-panel,
+html[data-zc-radius="min"] .zui-card {
+  border-radius: 6px;
+}
+
+html[data-zc-radius="medium"] {
+  --zc-radius-sm: 8px;
+  --zc-radius-md: 12px;
+  --zc-radius-lg: 16px;
+  --zc-radius-xl: 20px;
+  --rdt-radius-sm: 8px;
+  --rdt-radius-md: 12px;
+  --rdt-radius-lg: 16px;
+}
+
+html[data-zc-radius="large"] {
+  --zc-radius-sm: 12px;
+  --zc-radius-md: 18px;
+  --zc-radius-lg: 24px;
+  --zc-radius-xl: 28px;
+  --rdt-radius-sm: 12px;
+  --rdt-radius-md: 18px;
+  --rdt-radius-lg: 24px;
+}
+
+html[data-zc-radius="large"] .rounded-2xl {
+  border-radius: 26px !important;
+}
+
+html[data-zc-radius="large"] .rounded-xl {
+  border-radius: 18px !important;
+}
+
+html[data-zc-radius="large"] .rounded-lg {
+  border-radius: 12px !important;
+}
+
+html[data-zc-radius="large"] .zui-btn:not(.zui-btn-rounded-full),
+html[data-zc-radius="large"] .zui-input-box,
+html[data-zc-radius="large"] .zui-modal-panel,
+html[data-zc-radius="large"] .zui-card {
+  border-radius: 18px;
 }
 
 /* ============================================================================
@@ -456,9 +532,4 @@ html[data-theme-style="neumorphism"] select {
 html[data-theme-style="neumorphism"] .zui-input-box:focus-within,
 html[data-theme-style="neumorphism"] .rdt-search-input:focus {
   border-color: var(--zc-primary);
-}
-
-html[data-theme-style="neumorphism"][data-zc-borders="true"] .rounded-2xl.bg-surface,
-html[data-theme-style="neumorphism"][data-zc-borders="true"] .rdt-card {
-  border: 1px solid var(--zc-border);
 }

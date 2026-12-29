@@ -34,6 +34,9 @@ export function ThemeScript({
       root.dataset.zcBorders = parsed.showBorders ? 'true' : 'false';
       root.classList.toggle('zc-borders', parsed.showBorders);
     }
+    if (parsed && parsed.radiusScale) {
+      root.dataset.zcRadius = parsed.radiusScale;
+    }
   } catch (e) {}
 })();
 `.trim();
