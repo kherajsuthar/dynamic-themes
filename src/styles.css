@@ -163,6 +163,16 @@ html[data-zc-radius="min"] .rounded-2xl {
   border-radius: 10px !important;
 }
 
+html[data-zc-radius="min"] .rounded-t-2xl {
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+}
+
+html[data-zc-radius="min"] .rounded-l-2xl {
+  border-top-left-radius: 10px !important;
+  border-bottom-left-radius: 10px !important;
+}
+
 html[data-zc-radius="min"] .rounded-xl {
   border-radius: 6px !important;
 }
@@ -200,6 +210,16 @@ html[data-zc-radius="large"] {
 
 html[data-zc-radius="large"] .rounded-2xl {
   border-radius: 26px !important;
+}
+
+html[data-zc-radius="large"] .rounded-t-2xl {
+  border-top-left-radius: 26px !important;
+  border-top-right-radius: 26px !important;
+}
+
+html[data-zc-radius="large"] .rounded-l-2xl {
+  border-top-left-radius: 26px !important;
+  border-bottom-left-radius: 26px !important;
 }
 
 html[data-zc-radius="large"] .rounded-xl {
