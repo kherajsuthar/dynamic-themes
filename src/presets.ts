@@ -100,11 +100,24 @@ export const SURFACE_STYLES: ThemeSurfaceStyleDefinition[] = [
     description: "Clean flat surfaces",
   },
   {
+    id: "warm",
+    name: "Warm",
+    description: "Warm cream paper surfaces",
+    light: {
+      bg: "#f3f1eb",
+      shell: "#fbfaf7",
+      surface: "#fbfaf7",
+      surfaceMuted: "#ebe8e0",
+      border: "#e5e2d9",
+      borderSubtle: "#ece9e1",
+    },
+  },
+  {
     id: "glassmorphism",
     name: "Glassmorphism",
     description: "Frosted translucent glass surfaces",
     light: {
-      bg: "#f3f1eb",
+      bg: "#f4f6f9",
       shell: "rgba(255, 255, 255, 0.56)",
       surface: "rgba(255, 255, 255, 0.62)",
       surfaceMuted: "rgba(255, 255, 255, 0.42)",
@@ -135,7 +148,7 @@ export const SURFACE_STYLES: ThemeSurfaceStyleDefinition[] = [
     name: "Liquid Glass",
     description: "iOS-style refractive liquid crystal glass",
     light: {
-      bg: "#f3f1eb",
+      bg: "#f4f6f9",
       shell: "rgba(255, 255, 255, 0.44)",
       surface: "rgba(255, 255, 255, 0.48)",
       surfaceMuted: "rgba(255, 255, 255, 0.32)",

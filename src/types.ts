@@ -74,7 +74,7 @@ export interface ThemeTokens {
 export type PartialThemeTokens = Partial<ThemeTokens>;
 
 export type ThemePresetVariant = "color" | "glassmorphism" | "liquid-glass" | "neumorphism";
-export type ThemeSurfaceStyle = "default" | "glassmorphism" | "liquid-glass" | "neumorphism";
+export type ThemeSurfaceStyle = "default" | "warm" | "glassmorphism" | "liquid-glass" | "neumorphism";
 export type ThemeRadiusScale = "min" | "medium" | "large";
 
 export interface ThemeSurfaceStyleDefinition {

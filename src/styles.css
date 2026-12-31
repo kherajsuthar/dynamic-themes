@@ -11,10 +11,11 @@
   --zc-primary-900: #231e64;
   --zc-primary-950: #14123b;
 
-  --zc-bg: #f3f1eb;
-  --zc-shell: #fbfaf7;
-  --zc-surface: #fbfaf7;
-  --zc-surface-muted: #ebe8e0;
+  --zc-bg: #f4f6f9;
+  --zc-bg-warm: #f3f1eb;
+  --zc-shell: #ffffff;
+  --zc-surface: #ffffff;
+  --zc-surface-muted: #e9edf3;
   --zc-backdrop: rgba(15, 23, 42, 0.45);
 
   --zc-fg: #18181b;

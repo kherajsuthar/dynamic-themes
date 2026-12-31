@@ -145,15 +145,15 @@ export function generateThemeFromPrimary(
     };
   }
 
-  // Light mode: dimmer warm page bg (#f3f1eb), brighter warm cards/header/sidebar (#fbfaf7),
-  // plus crisp secondary bg2 (#ffffff) for public/web pages.
-  const bg = "#f3f1eb";
+  // Light mode: crisp cool slate page bg (#f4f6f9), pure white cards/header/sidebar (#ffffff),
+  // plus secondary bg2 (#ffffff) for public/web pages.
+  const bg = "#f4f6f9";
   const bg2 = "#ffffff";
-  const surface = "#fbfaf7";
-  const surfaceMuted = "#ebe8e0";
+  const surface = "#ffffff";
+  const surfaceMuted = "#e9edf3";
   const shell = surface;
-  const border = mixHex("#e5e2d9", base, 0.16);
-  const borderSubtle = mixHex("#ece9e1", base, 0.1);
+  const border = mixHex("#e2e8f0", base, 0.16);
+  const borderSubtle = mixHex("#edf1f7", base, 0.1);
 
   return {
     primary50,
