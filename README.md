@@ -2,24 +2,24 @@
 
 Reusable, runtime-customizable theme, full color scale (`50`–`950`), menu/background/scrollbar tokens, and light/dark mode package for **React.js**, **Next.js**, and **Electron.js**.
 
-![@kherajsuthar/dynamic-theme Preview](./assets/preview.webp)
+![@kherajsuthar/dynamic-theme Preview](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/preview.webp)
 
 ## Demo & Theme Showcase
 
 ### Default Style (Light & Dark)
 | Light Mode | Dark Mode |
 | :---: | :---: |
-| ![Default Light Theme](./assets/light.webp) | ![Default Dark Theme](./assets/dark.webp) |
+| ![Default Light Theme](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/light.webp) | ![Default Dark Theme](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/dark.webp) |
 
 ### Liquid Glass (Light, Dark & Wallpaper)
 | Liquid Glass Light | Liquid Glass Dark | Liquid Glass Dark + Wallpaper |
 | :---: | :---: | :---: |
-| ![Liquid Glass Light](./assets/liquid-light.webp) | ![Liquid Glass Dark](./assets/liquid-dark.webp) | ![Liquid Glass Dark with Wallpaper](./assets/liquid-dark2.webp) |
+| ![Liquid Glass Light](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/liquid-light.webp) | ![Liquid Glass Dark](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/liquid-dark.webp) | ![Liquid Glass Dark with Wallpaper](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/liquid-dark2.webp) |
 
 ### Neumorphism (Light & Dark)
 | Neumorphism Light | Neumorphism Dark |
 | :---: | :---: |
-| ![Neumorphism Light](./assets/neo-light.webp) | ![Neumorphism Dark](./assets/neo-dark.webp) |
+| ![Neumorphism Light](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/neo-light.webp) | ![Neumorphism Dark](https://cdn.jsdelivr.net/npm/@kherajsuthar/dynamic-theme/assets/neo-dark.webp) |
 
 ## Installation
 

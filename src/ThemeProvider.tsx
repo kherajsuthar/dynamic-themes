@@ -9,7 +9,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { normalizeHex } from "./colorUtils";
+import { getLuminance, normalizeHex } from "./colorUtils";
 import { DEFAULT_PRESETS } from "./presets";
 import { applyTokensToElement, resolveThemeTokens } from "./tokens";
 import {
@@ -20,6 +20,7 @@ import {
 import type {
   PartialThemeTokens,
   ResolvedThemeMode,
+  SidebarColorMode,
   ThemeConfigInput,
   ThemeContextValue,
   ThemeMode,
@@ -36,6 +37,8 @@ interface PersistedThemeState {
   surfaceStyle?: ThemeSurfaceStyle;
   radiusScale?: ThemeRadiusScale;
   primaryColor: string | null;
+  sidebarMode?: SidebarColorMode;
+  sidebarColor?: string;
   showBorders?: boolean;
   wallpaper?: string;
   customWallpaper?: string | null;
@@ -94,6 +97,8 @@ export interface ThemeProviderProps {
   defaultSurfaceStyle?: ThemeSurfaceStyle;
   defaultRadiusScale?: ThemeRadiusScale;
   defaultPrimaryColor?: string | null;
+  defaultSidebarMode?: SidebarColorMode;
+  defaultSidebarColor?: string;
   defaultShowBorders?: boolean;
   defaultWallpaper?: string;
   /** Override all built-in presets */
@@ -110,6 +115,8 @@ export function ThemeProvider({
   defaultSurfaceStyle = "default",
   defaultRadiusScale = "medium",
   defaultPrimaryColor = null,
+  defaultSidebarMode = "auto",
+  defaultSidebarColor = "#0945a6",
   defaultShowBorders = false,
   defaultWallpaper = "none",
   presets = DEFAULT_PRESETS,
@@ -131,6 +138,8 @@ export function ThemeProvider({
         surfaceStyle: stored.surfaceStyle ?? defaultSurfaceStyle,
         radiusScale: stored.radiusScale ?? defaultRadiusScale,
         primaryColor: stored.primaryColor ?? defaultPrimaryColor,
+        sidebarMode: stored.sidebarMode ?? defaultSidebarMode,
+        sidebarColor: stored.sidebarColor ?? defaultSidebarColor,
         showBorders: stored.showBorders ?? defaultShowBorders,
         wallpaper: stored.wallpaper ?? defaultWallpaper,
         customWallpaper: stored.customWallpaper ?? null,
@@ -143,6 +152,8 @@ export function ThemeProvider({
       surfaceStyle: defaultSurfaceStyle,
       radiusScale: defaultRadiusScale,
       primaryColor: defaultPrimaryColor,
+      sidebarMode: defaultSidebarMode,
+      sidebarColor: defaultSidebarColor,
       showBorders: defaultShowBorders,
       wallpaper:
         defaultSurfaceStyle === "glassmorphism" || defaultSurfaceStyle === "liquid-glass"
@@ -192,6 +203,8 @@ export function ThemeProvider({
     ]
   );
 
+  const sidebarMode: SidebarColorMode = state.sidebarMode ?? defaultSidebarMode;
+  const sidebarColor: string = state.sidebarColor ?? defaultSidebarColor;
   const showBorders = Boolean(state.showBorders);
   const wallpaper = state.wallpaper ?? "none";
   const customWallpaper = state.customWallpaper ?? null;
@@ -201,22 +214,70 @@ export function ThemeProvider({
       : resolveWallpaperUrl(wallpaper, customWallpaper, resolvedMode);
 
   useEffect(() => {
-    applyTokensToElement(
-      document.documentElement,
-      tokens,
-      resolvedMode,
-      state.preset,
-      surfaceStyle
-    );
-    document.documentElement.dataset.zcBorders = showBorders ? "true" : "false";
-    document.documentElement.classList.toggle("zc-borders", showBorders);
-    document.documentElement.dataset.zcRadius = radiusScale;
-    document.documentElement.dataset.zcWallpaper = activeWallpaperUrl ? "true" : "false";
-    document.documentElement.style.setProperty(
+    const root = document.documentElement;
+    applyTokensToElement(root, tokens, resolvedMode, state.preset, surfaceStyle);
+    root.dataset.zcBorders = showBorders ? "true" : "false";
+    root.classList.toggle("zc-borders", showBorders);
+    root.dataset.zcRadius = radiusScale;
+    root.dataset.zcWallpaper = activeWallpaperUrl ? "true" : "false";
+    root.style.setProperty(
       "--zc-wallpaper",
       activeWallpaperUrl ? `url("${activeWallpaperUrl}")` : "none"
     );
-  }, [tokens, resolvedMode, state.preset, surfaceStyle, radiusScale, showBorders, activeWallpaperUrl]);
+
+    if (sidebarMode === "dark") {
+      root.style.setProperty("--zc-menu-bg", "#0f172a");
+      root.style.setProperty("--zc-menu-fg", "#e2e8f0");
+      root.style.setProperty("--zc-menu-section-fg", "#94a3b8");
+      root.style.setProperty("--zc-menu-hover-bg", "rgba(255, 255, 255, 0.08)");
+      root.style.setProperty("--zc-menu-hover-fg", "#ffffff");
+      root.style.setProperty("--zc-menu-active-bg", tokens.primary);
+      root.style.setProperty("--zc-menu-active-fg", "#ffffff");
+    } else if (sidebarMode === "light") {
+      root.style.setProperty("--zc-menu-bg", "#ffffff");
+      root.style.setProperty("--zc-menu-fg", "#18181b");
+      root.style.setProperty("--zc-menu-section-fg", "#64748b");
+      root.style.setProperty("--zc-menu-hover-bg", tokens.primary50);
+      root.style.setProperty("--zc-menu-hover-fg", tokens.primary700);
+      root.style.setProperty("--zc-menu-active-bg", tokens.primarySoft);
+      root.style.setProperty("--zc-menu-active-fg", tokens.primarySoftFg);
+    } else if (sidebarMode === "custom") {
+      const hex = normalizeHex(sidebarColor) || "#0945a6";
+      const isDarkBg = getLuminance(hex) < 0.4;
+      root.style.setProperty("--zc-menu-bg", hex);
+      if (isDarkBg) {
+        const isZobClinicBlue = hex.toLowerCase() === "#0945a6" && state.preset === "zobclinic";
+        root.style.setProperty("--zc-menu-fg", "#f1f5f9");
+        root.style.setProperty("--zc-menu-section-fg", "rgba(255, 255, 255, 0.65)");
+        root.style.setProperty("--zc-menu-hover-bg", "rgba(255, 255, 255, 0.12)");
+        root.style.setProperty("--zc-menu-hover-fg", "#ffffff");
+        root.style.setProperty(
+          "--zc-menu-active-bg",
+          isZobClinicBlue ? "#e50011" : "rgba(255, 255, 255, 0.2)"
+        );
+        root.style.setProperty("--zc-menu-active-fg", "#ffffff");
+      } else {
+        root.style.setProperty("--zc-menu-fg", "#18181b");
+        root.style.setProperty("--zc-menu-section-fg", "#52525b");
+        root.style.setProperty("--zc-menu-hover-bg", "rgba(0, 0, 0, 0.06)");
+        root.style.setProperty("--zc-menu-hover-fg", "#09090b");
+        root.style.setProperty("--zc-menu-active-bg", tokens.primary);
+        root.style.setProperty("--zc-menu-active-fg", "#ffffff");
+      }
+    } else {
+      root.style.setProperty("--zc-menu-fg", tokens.fgMuted);
+    }
+  }, [
+    tokens,
+    resolvedMode,
+    state.preset,
+    surfaceStyle,
+    radiusScale,
+    sidebarMode,
+    sidebarColor,
+    showBorders,
+    activeWallpaperUrl,
+  ]);
 
   const updateState = useCallback(
     (updater: (prev: PersistedThemeState) => PersistedThemeState) => {
@@ -317,6 +378,29 @@ export function ThemeProvider({
     [updateState]
   );
 
+  const setSidebarMode = useCallback(
+    (nextMode: SidebarColorMode) => {
+      updateState((prev) => ({
+        ...prev,
+        sidebarMode: nextMode,
+      }));
+    },
+    [updateState]
+  );
+
+  const setSidebarColor = useCallback(
+    (hex: string) => {
+      const normalized = normalizeHex(hex);
+      if (!normalized) return;
+      updateState((prev) => ({
+        ...prev,
+        sidebarMode: "custom",
+        sidebarColor: normalized,
+      }));
+    },
+    [updateState]
+  );
+
   const setShowBorders = useCallback(
     (show: boolean) => {
       updateState((prev) => ({
@@ -378,6 +462,11 @@ export function ThemeProvider({
               : null
             : prev.primaryColor,
         showBorders: config.showBorders ?? prev.showBorders,
+        sidebarMode: config.sidebarMode ?? prev.sidebarMode,
+        sidebarColor:
+          config.sidebarColor !== undefined
+            ? normalizeHex(config.sidebarColor) || prev.sidebarColor
+            : prev.sidebarColor,
         wallpaper: config.wallpaper ?? prev.wallpaper,
         customWallpaper:
           config.customWallpaper !== undefined
@@ -396,6 +485,8 @@ export function ThemeProvider({
       surfaceStyle: defaultSurfaceStyle,
       radiusScale: defaultRadiusScale,
       primaryColor: defaultPrimaryColor,
+      sidebarMode: defaultSidebarMode,
+      sidebarColor: defaultSidebarColor,
       showBorders: defaultShowBorders,
       wallpaper:
         defaultSurfaceStyle === "glassmorphism" || defaultSurfaceStyle === "liquid-glass"
@@ -412,6 +503,8 @@ export function ThemeProvider({
     defaultSurfaceStyle,
     defaultRadiusScale,
     defaultPrimaryColor,
+    defaultSidebarMode,
+    defaultSidebarColor,
     defaultShowBorders,
     defaultWallpaper,
     storageKey,
@@ -427,6 +520,8 @@ export function ThemeProvider({
       radiusScale,
       primaryColor: tokens.primary,
       isCustomPrimary: Boolean(state.primaryColor),
+      sidebarMode,
+      sidebarColor,
       showBorders,
       wallpaper,
       wallpapers: WALLPAPERS,
@@ -439,6 +534,8 @@ export function ThemeProvider({
       setSurfaceStyle,
       setRadiusScale,
       setPrimaryColor,
+      setSidebarMode,
+      setSidebarColor,
       setShowBorders,
       toggleBorders,
       setWallpaper,
@@ -454,6 +551,8 @@ export function ThemeProvider({
       surfaceStyle,
       radiusScale,
       state.primaryColor,
+      sidebarMode,
+      sidebarColor,
       showBorders,
       wallpaper,
       customWallpaper,
@@ -467,6 +566,8 @@ export function ThemeProvider({
       setSurfaceStyle,
       setRadiusScale,
       setPrimaryColor,
+      setSidebarMode,
+      setSidebarColor,
       setShowBorders,
       toggleBorders,
       setWallpaper,

@@ -48,8 +48,16 @@ export function defineTheme(preset: ThemePreset): ThemePreset {
 export const DEFAULT_PRESETS: ThemePreset[] = [
   {
     id: "zobclinic",
-    name: "Medical Blue",
-    primary: "#1877f2",
+    name: "ZobClinic Blue & Red",
+    primary: "#1e70f4",
+    light: {
+      danger: "#e50011",
+      dangerSoft: "#fef2f2",
+    },
+    dark: {
+      danger: "#f02830",
+      dangerSoft: "#450a0a",
+    },
   },
   {
     id: "indigo",

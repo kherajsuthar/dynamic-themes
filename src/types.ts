@@ -1,5 +1,6 @@
 export type ThemeMode = "light" | "dark" | "system";
 export type ResolvedThemeMode = "light" | "dark";
+export type SidebarColorMode = "auto" | "dark" | "light" | "custom";
 
 export interface ThemeTokens {
   /** Full primary color scale (50 = ultra light, 950 = ultra dark) */
@@ -110,6 +111,8 @@ export interface ThemeConfigInput {
   surfaceStyle?: ThemeSurfaceStyle;
   radiusScale?: ThemeRadiusScale;
   primaryColor?: string | null;
+  sidebarMode?: SidebarColorMode;
+  sidebarColor?: string;
   showBorders?: boolean;
   wallpaper?: string;
   customWallpaper?: string | null;
@@ -128,6 +131,8 @@ export interface ThemeContextValue {
   radiusScale: ThemeRadiusScale;
   primaryColor: string;
   isCustomPrimary: boolean;
+  sidebarMode: SidebarColorMode;
+  sidebarColor: string;
   showBorders: boolean;
   wallpaper: string;
   wallpapers: ThemeWallpaper[];
@@ -140,6 +145,8 @@ export interface ThemeContextValue {
   setSurfaceStyle: (style: ThemeSurfaceStyle) => void;
   setRadiusScale: (scale: ThemeRadiusScale) => void;
   setPrimaryColor: (hex: string) => void;
+  setSidebarMode: (mode: SidebarColorMode) => void;
+  setSidebarColor: (hex: string) => void;
   setShowBorders: (show: boolean) => void;
   toggleBorders: () => void;
   setWallpaper: (wallpaperId: string) => void;

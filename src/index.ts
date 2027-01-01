@@ -39,6 +39,7 @@ export {
 export type {
   PartialThemeTokens,
   ResolvedThemeMode,
+  SidebarColorMode,
   ThemeConfigInput,
   ThemeContextValue,
   ThemeMode,
